@@ -1,3 +1,9 @@
+> **This is a changed copy.** The original is [z-zn-nh/Project-Blueprint](https://github.com/z-zn-nh/Project-Blueprint) by zining, under the MIT licence.
+> The first commit here is the original as of 26 December 2025. Each later commit is one change of ours, so please don't report problems with this copy to its maker.
+>
+> What is different: texts are in English unless the editor is set to Chinese, buttons do what the keys do, and Escape cancels a rename.
+> The rest of this page is the maker's own.
+
 # Project Blueprint
 
 一个 VS Code 扩展：把指定文件夹扫描成“目录结构蓝图”，在 Webview 里像编辑思维导图一样编辑目录树（仅内存，不改真实文件），并一键导出为 `tree` 风格的文本。
