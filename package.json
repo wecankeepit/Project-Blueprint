@@ -40,12 +40,12 @@
     "commands": [
       {
         "command": "project-blueprint.openInBlueprint",
-        "title": "在蓝图中打开",
+        "title": "在蓝图中打开 (Open as blueprint)",
         "category": "Project Blueprint"
       },
       {
         "command": "project-blueprint.generateBlueprintMarkdown",
-        "title": "生成项目蓝图",
+        "title": "生成项目蓝图 (Write blueprint)",
         "category": "Project Blueprint"
       },
       {
