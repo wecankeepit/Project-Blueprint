@@ -351,6 +351,7 @@ function getWebviewHtml(webview: vscode.Webview): string {
 		}
 		.toolbar {
 			display: flex;
+			flex-wrap: wrap;
 			gap: 8px;
 			padding: 8px 12px;
 			border-bottom: 1px solid var(--vscode-editorGroup-border);
@@ -445,6 +446,13 @@ function getWebviewHtml(webview: vscode.Webview): string {
 			<div><span class="kbd">F2</span> ${t("重命名", "Rename")}</div>
 			<div><span class="kbd">Delete</span> ${t("删除", "Delete")}</div>
 			<div><span class="kbd">Ctrl</span> + <span class="kbd">S</span> ${t("导出 Markdown", "Export as Markdown")}</div>
+		</div>
+		<div class="toolbar">
+			<button id="newFolderBtn" type="button">${t("新建文件夹", "New folder")}</button>
+			<button id="newFileBtn" type="button">${t("新建文件", "New file")}</button>
+			<button id="renameBtn" type="button">${t("重命名", "Rename")}</button>
+			<button id="deleteBtn" type="button">${t("删除", "Delete")}</button>
+			<button id="undoBtn" type="button">${t("撤销", "Undo")}</button>
 		</div>
 		<div id="tree" class="tree" tabindex="0" aria-label="Blueprint tree"></div>
 	</div>
@@ -954,6 +962,15 @@ function getWebviewHtml(webview: vscode.Webview): string {
 				return;
 			}
 		});
+
+		// The same as the keys, for a screen without a keyboard. In a folder that is selected, or beside a file.
+		const inFolder = () => !selectedId || getNodeById(treeState, selectedId)?.type === 'folder';
+		const press = (id, act) => document.getElementById(id)?.addEventListener('click', act);
+		press('newFolderBtn', () => (inFolder() ? createChildFolder() : createSiblingFolder()));
+		press('newFileBtn', () => (inFolder() ? createChildFile() : createSiblingFile()));
+		press('renameBtn', renameSelected);
+		press('deleteBtn', deleteSelected);
+		press('undoBtn', undo);
 
 		document.getElementById('exportMdBtn')?.addEventListener('click', () => {
 			vscode.postMessage({ type: 'exportMarkdown', tree: treeState });
