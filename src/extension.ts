@@ -652,6 +652,8 @@ function getWebviewHtml(webview: vscode.Webview): string {
 					}
 				});
 				input.addEventListener('blur', () => {
+					// Taking the field away after Escape also ends in a blur, and must not save the name.
+					if (editingId !== node.id) return;
 					commitRename(node.id, input.value);
 				});
 				labelSpan.appendChild(input);
